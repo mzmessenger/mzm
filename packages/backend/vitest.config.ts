@@ -6,7 +6,8 @@ export default defineConfig({
     exclude: [...configDefaults.exclude, '**/dist/**'],
     globalSetup: [path.resolve('./test/globalSetup.ts')],
     setupFiles: [path.resolve('./test/setup.ts')],
-    pool: 'forks',
-    maxWorkers: 16
+    pool: 'threads',
+    maxWorkers: 16,
+    env: {}
   }
 })
