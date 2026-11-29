@@ -19,6 +19,11 @@
     "build-docker-image:backend": "docker build -f packages/backend/Dockerfile -t mzm-backend .",
     "build-docker-image:frontend": "docker build -f packages/frontend/Dockerfile -t mzm-frontend ."
   },
+  "overrides": {
+    "xtraverse": {
+      "xmldom": "npm:@xmldom/xmldom@0.8.15"
+    }
+  },
   "devDependencies": {
     "@types/express": "^5.0.0",
     "@types/node": "^24.0.10",
