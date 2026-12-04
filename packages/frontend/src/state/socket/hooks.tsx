@@ -21,7 +21,7 @@ import { createRoutePath } from '../../lib/route'
  * same window message event the SSE stream uses. Write commands answer with an
  * empty body; their delivery keeps going through the queue.
  */
-function deliverSocket(message: ClientToSocketType) {
+export function deliverSocket(message: ClientToSocketType) {
   void sendSocket(message).then((res) => {
     if (!res.ok || typeof res.body !== 'string' || res.body === '') {
       return
