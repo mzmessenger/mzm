@@ -113,6 +113,7 @@ test.for([
       headers,
       body: readableStream,
       statusCode: 200,
+      statusText: 'OK',
       trailers: {},
       opaque: undefined,
       context: {}
@@ -159,6 +160,7 @@ test('getUserIcon from identicon: not found on storage', async ({ testDb }) => {
     headers,
     body: readableStream,
     statusCode: 200,
+    statusText: 'OK',
     trailers: {},
     opaque: undefined,
     context: {}
