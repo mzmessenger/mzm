@@ -31,7 +31,7 @@
     "passport": "^0.7.0",
     "passport-github": "^1.1.0",
     "passport-twitter": "^1.0.4",
-    "zod": "^4.0.5"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/bunyan": "^1.8.8",
