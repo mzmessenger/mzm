@@ -7,11 +7,6 @@ export default defineConfig({
     globalSetup: [path.resolve('./test/globalSetup.ts')],
     setupFiles: [path.resolve('./test/setup.ts')],
     pool: 'forks',
-    poolOptions: {
-      forks: {
-        maxForks: 16,
-        minForks: 4
-      }
-    }
+    maxWorkers: 16
   }
 })
