@@ -39,7 +39,7 @@
     "vite-plugin-pwa": "^1.0.1",
     "vite-plugin-wasm": "^3.5.0",
     "vitest": "^3.2.7",
-    "wrangler": "^4.31.0"
+    "wrangler": "^4.171.1"
   },
   "dependencies": {
     "@duckdb/duckdb-wasm": "^1.29.1-dev132.0",
