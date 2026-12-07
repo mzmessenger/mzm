@@ -1,4 +1,4 @@
-import type { GlobalSetupContext } from 'vitest/node'
+import type { TestProject } from 'vitest/node'
 import { MongoClient } from 'mongodb'
 import { getTestDbName, getTestDbParams } from './testUtil.js'
 
@@ -7,7 +7,7 @@ const TEST_MONGO_ROOT_PASSWORD =
   process.env.TEST_MONGO_ROOT_PASSWORD ?? 'example'
 const VERBOSE = process.env.VERBOSE === 'true'
 
-export async function setup({ config }: GlobalSetupContext) {
+export async function setup(project: TestProject) {
   if (process.env.NODE_ENV !== 'test') {
     throw new Error('not test!!!')
   }
@@ -16,7 +16,7 @@ export async function setup({ config }: GlobalSetupContext) {
 
   const rootClient = await MongoClient.connect(TEST_ROOT_MONGODB_URI)
 
-  const maxPool = config.poolOptions?.forks?.maxForks ?? 1
+  const maxPool = project.config.maxWorkers
 
   const promises: ReturnType<typeof createMongoUser>[] = []
   for (let i = 1; i <= maxPool; i++) {
