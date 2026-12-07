@@ -23,7 +23,7 @@
     "connect-mongo": "^5.1.0",
     "cors": "^2.8.5",
     "express": "^5.1.0",
-    "express-session": "^1.18.1",
+    "express-session": "^1.19.0",
     "helmet": "^8.0.0",
     "ioredis": "^5.4.1",
     "jsonwebtoken": "^9.0.0",
