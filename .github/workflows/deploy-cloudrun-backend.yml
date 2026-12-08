@@ -63,7 +63,7 @@ jobs:
           test "$(docker inspect --format '{{json .Config.Cmd}}' "${IMAGE}")" = '["node","packages/backend/dist/src/server.js"]'
           docker run --rm --entrypoint test "${IMAGE}" -f packages/backend/dist/src/server.js
           docker run --rm --entrypoint node "${IMAGE}" -e "if (process.versions.node.split('.')[0] !== '24') process.exit(1)"
-          docker run --rm --entrypoint node "${IMAGE}" -e "import('./packages/backend/node_modules/undici/index.js')"
+          docker run --rm --workdir /usr/app/packages/backend --entrypoint node "${IMAGE}" -e "import('undici')"
 
       - name: Push container
         env:
