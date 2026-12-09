@@ -1,5 +1,5 @@
 # https://hub.docker.com/_/node
-FROM node:24.22.1 as builder
+FROM node:24.24.0 as builder
 
 WORKDIR /usr/app
 
@@ -12,7 +12,7 @@ COPY ./packages/backend/src/ ./packages/backend/src/
 
 RUN npm install --min-release-age=7 --no-audit --no-progress -w mzm-backend -w mzm-shared && npm run -w mzm-backend cleanbuild
 
-FROM node:24.22.1-alpine
+FROM node:24.24.0-alpine
 
 WORKDIR /usr/app
 
