@@ -36,7 +36,7 @@
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "eslint": "^9.39.4",
-    "mongodb": "^6.21.0",
+    "mongodb": "^7.10.0",
     "typescript": "5.8.3",
     "typescript-eslint": "^8.59.4"
   }
