@@ -29,7 +29,7 @@
     "@types/react-dom": "^19.0.3",
     "@types/validator": "^13.12.2",
     "@vitejs/plugin-react": "^6.3.1",
-    "eslint": "^9.20.1",
+    "eslint": "^10.16.0",
     "eslint-plugin-react": "^7.37.2",
     "eslint-plugin-react-hooks": "^5.1.0-rc-603e6108-20241029",
     "globals": "^16.3.0",
