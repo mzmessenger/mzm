@@ -30,7 +30,7 @@
   "dependencies": {
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
-    "path-to-regexp": "^8.4.2"
+    "path-to-regexp": "^9.0.1"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
