@@ -51,7 +51,7 @@
     "dayjs": "^1.11.20",
     "dompurify": "^3.5.0",
     "highlight.js": "^11.11.1",
-    "jotai": "^2.20.0",
+    "jotai": "^3.1.0",
     "jsdom": "^31.3.0",
     "jwt-decode": "^4.0.0",
     "lindera-wasm-ipadic": "^0.45.0",
