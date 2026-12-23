@@ -111,9 +111,16 @@ async function _consumeSocket(options: Options) {
   }
 }
 
-const transformContent: Transformer = {
+type TransformContent = Transformer<Uint8Array, string> & {
+  decoder: TextDecoder
+  chunks: number[]
+}
+
+const transformContent: TransformContent = {
+  decoder: new TextDecoder(),
+  chunks: [],
   start() {
-    this.decoder = new TextDecoder(this.encoding, this.options)
+    this.decoder = new TextDecoder()
     this.chunks = []
   },
   async transform(chunk, controller) {

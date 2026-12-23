@@ -67,7 +67,8 @@ export const useApp = () => {
       logger.info('mzm:listner:authorized', events.authorized)
       comsumeSocket()
     }
-    function messageListener(e: MessageEvent) {
+    function messageListener(event: Event) {
+      const e = event as MessageEvent
       logger.info('mzm:listner:message', events.message, e.detail)
 
       if (handlers[e.detail.cmd]) {
@@ -76,8 +77,9 @@ export const useApp = () => {
         handler({ message: e.detail } as any)
       }
     }
-    window.addEventListener(events.authorized, authoriaedListener)
-    window.addEventListener(events.message, messageListener)
+    const eventTarget: EventTarget = window
+    eventTarget.addEventListener(events.authorized, authoriaedListener)
+    eventTarget.addEventListener(events.message, messageListener)
     if (!initialized.current) {
       initialized.current = true
       if (
@@ -89,8 +91,8 @@ export const useApp = () => {
     }
 
     return () => {
-      window.removeEventListener(events.authorized, authoriaedListener)
-      window.removeEventListener(events.message, messageListener)
+      eventTarget.removeEventListener(events.authorized, authoriaedListener)
+      eventTarget.removeEventListener(events.message, messageListener)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
