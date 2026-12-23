@@ -50,7 +50,7 @@
     "comlink": "^4.4.2",
     "dayjs": "^1.11.20",
     "dompurify": "^3.5.0",
-    "highlight.js": "^11.11.1",
+    "highlight.js": "^11.13.0",
     "jotai": "^3.1.0",
     "jsdom": "^31.3.0",
     "jwt-decode": "^4.0.0",
