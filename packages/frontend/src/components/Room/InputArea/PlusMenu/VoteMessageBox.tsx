@@ -1,7 +1,7 @@
 import React, {
   useState,
   forwardRef,
-  type MutableRefObject,
+  type ForwardedRef,
   type MouseEventHandler
 } from 'react'
 import styled from '@emotion/styled'
@@ -22,7 +22,7 @@ type Props = {
 
 function VoteMessageBox(
   { onSave, onCancel }: Props,
-  ref: MutableRefObject<HTMLDialogElement>
+  ref: ForwardedRef<HTMLDialogElement>
 ) {
   const { currentRoomId } = useCurrentRoom()
   const [text, setText] = useState('候補日')

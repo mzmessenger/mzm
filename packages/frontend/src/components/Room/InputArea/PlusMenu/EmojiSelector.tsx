@@ -1,4 +1,4 @@
-import React, { forwardRef, useState, type MutableRefObject } from 'react'
+import React, { forwardRef, useState, type ForwardedRef } from 'react'
 import styled from '@emotion/styled'
 import {
   WIDTH_MOBILE,
@@ -17,7 +17,7 @@ export type EmojiSelectorProps = {
 
 function EmojiSelector(
   props: EmojiSelectorProps,
-  ref: MutableRefObject<HTMLDialogElement>
+  ref: ForwardedRef<HTMLDialogElement>
 ) {
   const [emojiKey, setEmojiKey] = useState<EmojisKey>(emojiList[0][0])
 

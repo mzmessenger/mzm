@@ -1,7 +1,9 @@
 import React, {
   forwardRef,
+  useImperativeHandle,
+  useRef,
   type MouseEventHandler,
-  type MutableRefObject
+  type ForwardedRef
 } from 'react'
 import styled from '@emotion/styled'
 
@@ -10,21 +12,26 @@ type Props = {
   children: React.ReactNode
 }
 
-export function Dialog(props: Props, ref: MutableRefObject<HTMLDialogElement>) {
+export function Dialog(props: Props, ref: ForwardedRef<HTMLDialogElement>) {
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  useImperativeHandle(ref, () => dialogRef.current as HTMLDialogElement)
+
   const onClick: MouseEventHandler<HTMLDialogElement> = (e) => {
-    const rect = ref.current.getBoundingClientRect()
+    const dialog = dialogRef.current
+    if (!dialog) return
+    const rect = dialog.getBoundingClientRect()
     const inner =
       rect.top <= e.clientY &&
       e.clientY <= rect.top + rect.height &&
       rect.left <= e.clientX &&
       e.clientX <= rect.left + rect.width
     if (!inner) {
-      ref.current.close()
+      dialog.close()
       if (props.onClose) props.onClose()
     }
   }
   return (
-    <Wrap ref={ref} onClick={onClick}>
+    <Wrap ref={dialogRef} onClick={onClick}>
       {props.children}
     </Wrap>
   )
